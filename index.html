@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منصتي الخاصة • رموز وصور وفيديوهات</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+        :root {
+            --bg: #070b14;
+            --surface: #0f172a;
+            --surface-2: #1e293b;
+            --surface-3: #273549;
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 58%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 12px;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        header.topbar {
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #070b14;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip.admin-chip {
+            background: rgba(168, 85, 247, 0.18);
+            border-color: rgba(168, 85, 247, 0.45);
+            color: #e9d5ff;
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.14s ease, opacity 0.2s ease, background 0.2s ease;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        button:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
+        button:active:not(:disabled) { transform: scale(0.97); }
+        button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #05111d; }
+        .btn-accent { background: linear-gradient(135deg, #7e22ce, var(--accent)); color: #fff; }
+        .btn-success { background: linear-gradient(135deg, #059669, var(--success)); color: #042214; }
+        .btn-warning { background: linear-gradient(135deg, #d97706, var(--warning)); color: #191002; }
+        .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--text); border: 1px solid var(--border); }
+
+        .auth-box {
+            max-width: 455px;
+            margin: 24px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+        }
+
+        .tabs-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: rgba(2, 6, 23, 0.65);
+            padding: 5px;
+            border-radius: 14px;
+            margin: 16px 0;
+        }
+
+        .tabs-switch button { background: transparent; color: var(--muted); }
+        .tabs-switch button.active { background: var(--primary); color: #05111d; }
+
+        .field {
+            margin-bottom: 13px;
+            text-align: right;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .field input, .field textarea, .field select {
+            width: 100%;
+            background: #060a13;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .field input:focus, .field textarea:focus, .field select:focus {
+            border-color: var(--primary);
+        }
+
+        .alert-msg {
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+            line-height: 1.55;
+        }
+
+        .alert-msg.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+        .alert-msg.success { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+        .alert-msg.info { display: block; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd; }
+
+        .link-btn {
+            background: transparent;
+            color: var(--primary);
+            padding: 4px 2px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .otp-dispatch-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 0.84rem;
+            line-height: 1.7;
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-bar button.active {
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.16);
+            color: #e0f2fe;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .symbols-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 12px;
+            padding: 10px;
+            background: rgba(2, 6, 23, 0.5);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .sym-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 5px 9px;
+            font-size: 1.05rem;
+            line-height: 1.2;
+        }
+
+        .sym-btn:hover { background: var(--surface-3); border-color: var(--primary); }
+
+        .post-item {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .post-item.pinned {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), var(--surface-2));
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #070b14;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .post-symbols-banner {
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px dashed rgba(148, 163, 184, 0.25);
+            word-break: break-word;
+        }
+
+        .post-text {
+            font-size: 0.96rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .post-media img, .post-media video {
+            width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            background: #050811;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .post-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comments-box {
+            background: rgba(2, 6, 23, 0.42);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .comment-row {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-box .num { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+        .stat-box .lbl { font-size: 0.78rem; color: var(--muted); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        th, td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+            text-align: right;
+        }
+
+        th { color: var(--muted); font-weight: 700; }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #fff;
+            border: 1px solid var(--primary);
+            padding: 10px 18px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Header -->
+    <header id="topbar" class="topbar hidden">
+        <div class="brand">
+            <div class="brand-badge" id="hdrLogo">✦</div>
+            <div>
+                <div class="brand-title" id="hdrSiteName">منصتي الخاصة</div>
+                <div class="brand-sub"><span class="sync-dot" id="syncDot"></span> <span id="syncStatusText">جاري الاتصال...</span></div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <span class="chip" id="hdrUserChip">👤 -</span>
+            <span class="chip admin-chip hidden" id="hdrAdminBadge">🛡️ أدمن كامل الصلاحيات</span>
+            <button type="button" class="btn-accent hidden" id="btnOpenAdmin" onclick="switchSection('admin')">لوحة الأدمن</button>
+            <button type="button" class="btn-ghost" onclick="manualRefreshAll()">🔄 تحديث</button>
+            <button type="button" class="btn-danger" onclick="logoutUser()">خروج</button>
+        </div>
+    </header>
+
+    <!-- Auth Container -->
+    <div id="authSection" class="auth-box">
+        <div class="brand" style="justify-content:center;">
+            <div class="brand-badge">✦</div>
+            <div>
+                <div class="brand-title" id="authSiteTitle">منصتي الخاصة</div>
+                <div class="brand-sub">دخول • حساب جديد • استعادة كلمة المرور</div>
+            </div>
+        </div>
+
+        <div id="authTabsBar" class="tabs-switch">
+            <button type="button" id="tabLoginBtn" class="active" onclick="setAuthMode('login')">تسجيل الدخول</button>
+            <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')">إنشاء حساب جديد</button>
+        </div>
+
+        <div id="authAlert" class="alert-msg"></div>
+
+        <form id="authForm" onsubmit="submitAuth(event)">
+            <div class="field">
+                <label>اسم المستخدم</label>
+                <input type="text" id="authUsername" autocomplete="username" placeholder="اكتب اسم المستخدم">
+            </div>
+
+            <div id="registerExtraFields" class="hidden">
+                <div class="field">
+                    <label>البريد الإلكتروني (Gmail)</label>
+                    <input type="email" id="regEmail" autocomplete="email" placeholder="example@gmail.com">
+                </div>
+                <div class="field">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="regPhone" autocomplete="tel" placeholder="01xxxxxxxxx">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>كلمة المرور</label>
+                <input type="password" id="authPassword" autocomplete="current-password" placeholder="اكتب كلمة المرور">
+            </div>
+
+            <button type="submit" id="authSubmit" class="btn-primary" style="width:100%; padding:11px;">دخول إلى المنصة</button>
+
+            <div style="margin-top:10px; text-align:center;">
+                <button type="button" id="forgotPassBtn" class="link-btn" onclick="openForgotPassword()">نسيت كلمة المرور؟ طلب رقم مؤقت</button>
+            </div>
+        </form>
+
+        <div id="forgotPanel" class="hidden">
+            <div class="field">
+                <label>اسم المستخدم أو الجيميل أو رقم الهاتف</label>
+                <input type="text" id="recoveryIdentifier" placeholder="اكتب اسم المستخدم أو الجيميل أو رقم الهاتف">
+            </div>
+
+            <div class="field">
+                <label>طريقة استلام الرقم المؤقت من الأدمن</label>
+                <select id="recoveryChannel">
+                    <option value="both">الجيميل ورقم الهاتف معاً</option>
+                    <option value="email">الجيميل (Gmail)</option>
+                    <option value="phone">رقم الهاتف (SMS / واتساب)</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn-warning" style="width:100%; padding:10px;" onclick="sendTempOtp()">طلب رقم مؤقت (OTP)</button>
+
+            <div id="otpDispatchPreview" class="otp-dispatch-box hidden"></div>
+
+            <div id="otpVerifyBox" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                <div class="field">
+                    <label>أدخل الرقم المؤقت المكوّن من 6 أرقام</label>
+                    <input type="text" id="otpInput" maxlength="6" placeholder="000000">
+                </div>
+                <div class="field">
+                    <label>كلمة المرور الجديدة</label>
+                    <input type="password" id="newPassInput" placeholder="اكتب كلمة المرور الجديدة">
+                </div>
+                <button type="button" class="btn-success" style="width:100%; padding:10px;" onclick="verifyOtpAndResetPassword()">تأكيد الرقم المؤقت وتغيير كلمة المرور</button>
+            </div>
+
+            <div style="margin-top:12px; text-align:center;">
+                <button type="button" class="link-btn" onclick="backToLogin()">العودة إلى تسجيل الدخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav id="mainNav" class="nav-bar hidden">
+        <button type="button" id="navFeed" class="btn-ghost active" onclick="switchSection('feed')">📰 المنشورات والرموز</button>
+        <button type="button" id="navPublish" class="btn-ghost hidden" onclick="switchSection('publish')">➕ نشر جديد (الأدمن فقط)</button>
+        <button type="button" id="navProfile" class="btn-ghost" onclick="switchSection('profile')">👤 حسابي</button>
+    </nav>
+
+    <!-- Feed Section -->
+    <section id="secFeed" class="card hidden">
+        <div class="card-header">
+            <span class="card-title">أحدث المنشورات والرموز</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="filterType" onchange="renderFeed()" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:6px 10px; font-weight:700;">
+                    <option value="all">الكل</option>
+                    <option value="symbols">رموز فقط</option>
+                    <option value="image">صور</option>
+                    <option value="video">فيديوهات</option>
+                </select>
+                <button type="button" id="btnFeedNewPost" class="btn-primary hidden" onclick="switchSection('publish')">+ منشور جديد</button>
+            </div>
+        </div>
+        <div id="feedList"></div>
+    </section>
+
+    <!-- Publish Section (Admin Only) -->
+    <section id="secPublish" class="card hidden">
+        <div class="card-header">
+            <span class="card-title">نشر محتوى جديد (للأدمن فقط: رموز • صورة • فيديو)</span>
+        </div>
+
+        <form id="publishForm" onsubmit="createPost(event)">
+            <div class="field">
+                <label>شريط الرموز السريعة (اضغط لإضافتها إلى منشورك)</label>
+                <div class="symbols-bar" id="quickSymbolsBar"></div>
+                <input type="text" id="postSymbols" placeholder="رموز أو إيموجي مميزة للمنشور (مثال: ⚡🔥👑✦♛)">
+            </div>
+
+            <div class="field">
+                <label>نص المنشور</label>
+                <textarea id="postText" rows="3" placeholder="اكتب رسالتك أو وصف المنشور..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>نوع الوسائط المرفقة</label>
+                <select id="postMediaType" onchange="toggleMediaInputs()">
+                    <option value="none">رموز ونص فقط</option>
+                    <option value="image">صورة (رابط أو ملف من جهازك)</option>
+                    <option value="video">فيديو (رابط MP4/WebM أو ملف فيديو من جهازك)</option>
+                </select>
+            </div>
+
+            <div id="mediaUrlGroup" class="field hidden">
+                <label id="mediaUrlLabel">رابط الصورة أو الفيديو</label>
+                <input type="text" id="postMediaUrl" placeholder="https://...">
+            </div>
+
+            <div id="mediaFileGroup" class="field hidden">
+                <label id="mediaFileLabel">أو اختر ملفاً من جهازك</label>
+                <input type="file" id="postMediaFile" accept="image/*,video/*">
+                <small style="color:var(--muted); display:block; margin-top:4px;">ملفات الصور الصغيرة والمتوسطة تُحفظ؛ للفيديوهات يُفضل استخدام رابط مباشر أو ملف صغير.</small>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" id="btnPublishSubmit" class="btn-success" style="padding:10px 20px;">نشر للجميع ✓</button>
+                <button type="button" class="btn-ghost" onclick="switchSection('feed')">إلغاء</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="secProfile" class="card hidden">
+        <div class="card-header">
+            <span class="card-title">بيانات حسابي</span>
+        </div>
+        <div id="profileDetails" style="line-height:1.9; font-size:0.95rem;"></div>
+    </section>
+
+    <!-- Admin Control Panel Section -->
+    <section id="secAdmin" class="card hidden">
+        <div class="card-header">
+            <span class="card-title">🛡️ لوحة تحكم الأدمن الكاملة</span>
+            <button type="button" class="btn-ghost" onclick="switchSection('feed')">العودة للمنشورات</button>
+        </div>
+
+        <div class="stats-grid" id="adminStatsGrid"></div>
+
+        <div class="card" style="background:var(--surface-2); margin-bottom:16px;">
+            <div class="card-title" style="margin-bottom:10px;">إعدادات المنصة والنسخ الاحتياطي</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+                <div class="field" style="margin-bottom:0;">
+                    <label>اسم المنصة</label>
+                    <input type="text" id="cfgSiteName">
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                    <label>رمز الشعار الرئيسي</label>
+                    <input type="text" id="cfgSiteLogo">
+                </div>
+            </div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn-primary" onclick="savePlatformSettings()">حفظ الإعدادات</button>
+                <button type="button" class="btn-warning" onclick="exportBackupJson()">تصدير نسخة احتياطية JSON</button>
+                <button type="button" class="btn-danger" onclick="clearAllPostsAdmin()">حذف جميع المنشورات</button>
+            </div>
+        </div>
+
+        <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px;">إدارة المستخدمين ورموز الاستعادة المؤقتة</h3>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المستخدم</th>
+                        <th>الجيميل / الهاتف</th>
+                        <th>الرتبة</th>
+                        <th>الحالة</th>
+                        <th>رمز مؤقت نشط</th>
+                        <th>تحكم الأدمن</th>
+                    </tr>
+                </thead>
+                <tbody id="adminUsersTable"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // =========================================================================
+    // بيانات الأدمن الافتراضية (تُرسل لك هنا في المحادثة ولا تُعرض في واجهة الموقع)
+    // Username: owner_admin
+    // Password: Admin#2026
+    // =========================================================================
+    const DEFAULT_ADMIN_USER = 'owner_admin';
+    const DEFAULT_ADMIN_PASS = 'Admin#2026';
+
+    // مخزن سحابي عام موثوق عبر JSONBin / npoint / kvdb fallback
+    const ROOM_SLUG = 'platform_shared_2026_x9k2';
+    const NPOINT_URL = 'https://api.npoint.io/bins/' + ROOM_SLUG;
+    const KVDB_URL   = 'https://kvdb.io/' + ROOM_SLUG;
+
+    const DB_USERS_KEY = 'my_platform_users_v4';
+    const DB_POSTS_KEY = 'my_platform_posts_v4';
+    const DB_CFG_KEY   = 'my_platform_cfg_v4';
+    const DB_SESS_KEY  = 'my_platform_sess_v4';
+
+    const SYMBOLS_LIST = ['⚡', '🔥', '👑', '✦', '♛', '💎', '🚀', '🎯', '🌙', '⭐', '🛡️', '🎬', '📸', '🔊', '🏆', '❤️', '🔱', '⚜️'];
+
+    function encodeB64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+    }
+
+    function defaultConfig() {
+        return {
+            siteName: 'منصتي الخاصة',
+            siteLogo: '✦',
+            updatedAt: 0
+        };
+    }
+
+    function defaultAdminRecord() {
+        return {
+            username: DEFAULT_ADMIN_USER,
+            email: '',
+            phone: '',
+            passHash: encodeB64(DEFAULT_ADMIN_PASS),
+            role: 'admin',
+            banned: false,
+            tempOtp: null,
+            createdAt: new Date().toISOString().slice(0, 10),
+            updatedAt: 0
+        };
+    }
+
+    function defaultPostsSeed() {
+        return [
+            {
+                id: 'welcome_1',
+                author: DEFAULT_ADMIN_USER,
+                role: 'admin',
+                symbols: '👑 ⚡ ✦ 🔥',
+                text: 'مرحباً بكم في المنصة! النشر للأدمن فقط، والمنشورات والتعليقات تظهر للجميع.',
+                mediaType: 'none',
+                mediaSrc: '',
+                pinned: true,
+                likes: [],
+                comments: [],
+                createdAt: new Date().toLocaleString('ar-EG'),
+                ts: 1
+            }
+        ];
+    }
+
+    function loadConfig() {
+        try {
+            const raw = localStorage.getItem(DB_CFG_KEY);
+            if (raw) return { ...defaultConfig(), ...JSON.parse(raw) };
+        } catch (_) {}
+        const cfg = defaultConfig();
+        localStorage.setItem(DB_CFG_KEY, JSON.stringify(cfg));
+        return cfg;
+    }
+
+    function saveConfigLocal(cfg) {
+        localStorage.setItem(DB_CFG_KEY, JSON.stringify(cfg));
+    }
+
+    function loadUsers() {
+        try {
+            const raw = localStorage.getItem(DB_USERS_KEY);
+            if (raw) {
+                const obj = JSON.parse(raw);
+                if (!obj[DEFAULT_ADMIN_USER]) obj[DEFAULT_ADMIN_USER] = defaultAdminRecord();
+                return obj;
+            }
+        } catch (_) {}
+        const init = { [DEFAULT_ADMIN_USER]: defaultAdminRecord() };
+        saveUsersLocal(init);
+        return init;
+    }
+
+    function saveUsersLocal(users) {
+        if (!users[DEFAULT_ADMIN_USER]) users[DEFAULT_ADMIN_USER] = defaultAdminRecord();
+        localStorage.setItem(DB_USERS_KEY, JSON.stringify(users));
+    }
+
+    function loadPosts() {
+        try {
+            const raw = localStorage.getItem(DB_POSTS_KEY);
+            if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        const seed = defaultPostsSeed();
+        savePostsLocal(seed);
+        return seed;
+    }
+
+    function savePostsLocal(posts) {
+        localStorage.setItem(DB_POSTS_KEY, JSON.stringify(posts));
+    }
+
+    let siteCfg = loadConfig();
+    let usersMap = loadUsers();
+    let postsList = loadPosts();
+    let activeUser = null;
+    let activeSection = 'feed';
+    let authTab = 'login';
+    let pendingRecoveryUserKey = null;
+
+    function setSyncIndicator(online, label) {
+        const dot = document.getElementById('syncDot');
+        const txt = document.getElementById('syncStatusText');
+        if (dot) dot.style.background = online ? '#10b981' : '#f59e0b';
+        if (txt) txt.textContent = label || (online ? 'مزامنة سحابية نشطة' : 'وضع محلي فقط');
+    }
+
+    // قراءة وكتابة غرفة كاملة بـ POST/GET عبر أكثر من مسار سحابي لزيادة الموثوقية
+    async function readRemoteBundle() {
+        // 1) تجربة npoint
+        try {
+            const r1 = await fetch(`${NPOINT_URL}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+            if (r1.ok) {
+                const d1 = await r1.json();
+                if (d1 && (Array.isArray(d1.posts) || d1.users)) {
+                    return { ok: true, data: d1, source: 'npoint' };
+                }
+            }
+        } catch (_) {}
+
+        // 2) تجربة kvdb
+        try {
+            const r2 = await fetch(`${KVDB_URL}/bundle?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+            if (r2.ok) {
+                const txt = await r2.text();
+                if (txt) {
+                    const d2 = JSON.parse(txt);
+                    if (d2 && (Array.isArray(d2.posts) || d2.users)) {
+                        return { ok: true, data: d2, source: 'kvdb' };
+                    }
+                }
+            }
+        } catch (_) {}
+
+        return { ok: false, data: null, source: null };
+    }
+
+    async function writeRemoteBundle(bundle) {
+        let anyOk = false;
+
+        try {
+            const r1 = await fetch(NPOINT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bundle)
+            });
+            if (r1.ok) anyOk = true;
+        } catch (_) {}
+
+        try {
+            const r2 = await fetch(`${KVDB_URL}/bundle`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bundle)
+            });
+            if (r2.ok) anyOk = true;
+        } catch (_) {}
+
+        return anyOk;
+    }
+
+    function mergePostsLists(localArr, remoteArr) {
+        const map = new Map();
+        (localArr || []).forEach(p => { if (p && p.id) map.set(p.id, p); });
+        (remoteArr || []).forEach(p => {
+            if (!p || !p.id) return;
+            const prev = map.get(p.id);
+            if (!prev) {
+                map.set(p.id, p);
+            } else {
+                const cMap = new Map();
+                (prev.comments || []).forEach(c => cMap.set(c.id || `${c.user}_${c.text}_${c.ts || ''}`, c));
+                (p.comments || []).forEach(c => cMap.set(c.id || `${c.user}_${c.text}_${c.ts || ''}`, c));
+                const likesSet = new Set([...(prev.likes || []), ...(p.likes || [])]);
+                const newerPost = (p.ts || 0) >= (prev.ts || 0) ? p : prev;
+                map.set(p.id, {
+                    ...newerPost,
+                    comments: Array.from(cMap.values()),
+                    likes: Array.from(likesSet)
+                });
+            }
+        });
+        return Array.from(map.values());
+    }
+
+    function mergeUsersMaps(localObj, remoteObj) {
+        const merged = { ...(remoteObj || {}), ...(localObj || {}) };
+        Object.keys({ ...(remoteObj || {}), ...(localObj || {}) }).forEach(k => {
+            const l = localObj && localObj[k];
+            const r = remoteObj && remoteObj[k];
+            if (l && r) {
+                merged[k] = (l.updatedAt || 0) >= (r.updatedAt || 0) ? l : r;
+            }
+        });
+        if (!merged[DEFAULT_ADMIN_USER]) merged[DEFAULT_ADMIN_USER] = defaultAdminRecord();
+        return merged;
+    }
+
+    async function syncAllFromCloud(silent = true) {
+        const res = await readRemoteBundle();
+        if (!res.ok || !res.data) {
+            setSyncIndicator(false, 'وضع محلي فقط (تحقق من الاتصال)');
+            return false;
+        }
+
+        setSyncIndicator(true, 'مزامنة سحابية نشطة');
+        let changed = false;
+
+        if (Array.isArray(res.data.posts)) {
+            const mergedPosts = mergePostsLists(postsList, res.data.posts);
+            if (JSON.stringify(mergedPosts) !== JSON.stringify(postsList)) {
+                postsList = mergedPosts;
+                savePostsLocal(postsList);
+                changed = true;
+            }
+        }
+
+        if (res.data.users && typeof res.data.users === 'object') {
+            const mergedUsers = mergeUsersMaps(usersMap, res.data.users);
+            if (JSON.stringify(mergedUsers) !== JSON.stringify(usersMap)) {
+                usersMap = mergedUsers;
+                saveUsersLocal(usersMap);
+                if (activeUser && usersMap[activeUser.username]) {
+                    activeUser = usersMap[activeUser.username];
+                }
+                changed = true;
+            }
+        }
+
+        if (res.data.config && typeof res.data.config === 'object') {
+            if ((res.data.config.updatedAt || 0) >= (siteCfg.updatedAt || 0)) {
+                const nextCfg = { ...defaultConfig(), ...res.data.config };
+                if (JSON.stringify(nextCfg) !== JSON.stringify(siteCfg)) {
+                    siteCfg = nextCfg;
+                    saveConfigLocal(siteCfg);
+                    applyBranding();
+                    changed = true;
+                }
+            }
+        }
+
+        if (changed && activeUser) {
+            if (activeSection === 'feed') renderFeed();
+            if (activeSection === 'admin') renderAdminDashboard();
+            if (activeSection === 'profile') renderProfile();
+            if (!silent) showToast('تمت مزامنة التحديثات الجديدة');
+        }
+
+        return true;
+    }
+
+    async function saveAndSyncBundle() {
+        savePostsLocal(postsList);
+        saveUsersLocal(usersMap);
+        saveConfigLocal(siteCfg);
+
+        const remote = await readRemoteBundle();
+        if (remote.ok && remote.data) {
+            postsList = mergePostsLists(postsList, remote.data.posts || []);
+            usersMap = mergeUsersMaps(usersMap, remote.data.users || {});
+            if (remote.data.config && (remote.data.config.updatedAt || 0) > (siteCfg.updatedAt || 0)) {
+                siteCfg = { ...defaultConfig(), ...remote.data.config };
+            }
+            savePostsLocal(postsList);
+            saveUsersLocal(usersMap);
+            saveConfigLocal(siteCfg);
+        }
+
+        const pushed = await writeRemoteBundle({
+            posts: postsList,
+            users: usersMap,
+            config: siteCfg,
+            syncedAt: Date.now()
+        });
+        setSyncIndicator(pushed, pushed ? 'مزامنة سحابية نشطة' : 'وضع محلي فقط (تحقق من الاتصال)');
+        return pushed;
+    }
+
+    async function manualRefreshAll() {
+        showToast('جاري التحديث...');
+        await syncAllFromCloud(false);
+        if (activeSection === 'feed') renderFeed();
+        if (activeSection === 'admin') renderAdminDashboard();
+        if (activeSection === 'profile') renderProfile();
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function applyBranding() {
+        siteCfg = loadConfig();
+        document.title = `${siteCfg.siteName} • رموز وصور وفيديوهات`;
+        document.getElementById('hdrSiteName').textContent = siteCfg.siteName;
+        document.getElementById('hdrLogo').textContent = siteCfg.siteLogo || '✦';
+        document.getElementById('authSiteTitle').textContent = siteCfg.siteName;
+    }
+
+    function setAuthAlert(msg, type) {
+        const box = document.getElementById('authAlert');
+        box.className = 'alert-msg';
+        if (!msg) {
+            box.textContent = '';
+            return;
+        }
+        box.textContent = msg;
+        box.classList.add(type || 'error');
+    }
+
+    function setAuthMode(mode) {
+        authTab = mode;
+        setAuthAlert('');
+        document.getElementById('authForm').classList.remove('hidden');
+        document.getElementById('forgotPanel').classList.add('hidden');
+        document.getElementById('authTabsBar').classList.remove('hidden');
+
+        document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+        document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
+        document.getElementById('registerExtraFields').classList.toggle('hidden', mode !== 'register');
+        document.getElementById('forgotPassBtn').classList.toggle('hidden', mode !== 'login');
+        document.getElementById('authSubmit').textContent = mode === 'login' ? 'دخول إلى المنصة' : 'إنشاء حساب جديد';
+        document.getElementById('authPassword').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+    }
+
+    function openForgotPassword() {
+        setAuthAlert('');
+        pendingRecoveryUserKey = null;
+        document.getElementById('authForm').classList.add('hidden');
+        document.getElementById('authTabsBar').classList.add('hidden');
+        document.getElementById('forgotPanel').classList.remove('hidden');
+        document.getElementById('otpDispatchPreview').classList.add('hidden');
+        document.getElementById('otpVerifyBox').classList.add('hidden');
+        document.getElementById('recoveryIdentifier').value = '';
+        document.getElementById('otpInput').value = '';
+        document.getElementById('newPassInput').value = '';
+    }
+
+    function backToLogin() {
+        setAuthMode('login');
+    }
+
+    function findUserByIdentifier(identifier) {
+        const q = identifier.trim().toLowerCase();
+        if (!q) return null;
+        usersMap = loadUsers();
+        return Object.keys(usersMap).find(k => {
+            const u = usersMap[k];
+            const matchName = k.toLowerCase() === q;
+            const matchEmail = u.email && u.email.trim().toLowerCase() === q;
+            const matchPhone = u.phone && u.phone.replace(/\s+/g, '') === q.replace(/\s+/g, '');
+            return matchName || matchEmail || matchPhone;
+        }) || null;
+    }
+
+    function generateSixDigitOtp() {
+        return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    async function sendTempOtp() {
+        setAuthAlert('');
+        await syncAllFromCloud(true);
+        const ident = document.getElementById('recoveryIdentifier').value.trim();
+        const channel = document.getElementById('recoveryChannel').value;
+
+        if (!ident) {
+            setAuthAlert('اكتب اسم المستخدم أو الجيميل أو رقم الهاتف أولاً.', 'error');
+            return;
+        }
+
+        const key = findUserByIdentifier(ident);
+        if (!key) {
+            setAuthAlert('لم يتم العثور على حساب مطابق لهذه البيانات.', 'error');
+            return;
+        }
+
+        const acc = usersMap[key];
+        const code = generateSixDigitOtp();
+        const expiresAt = Date.now() + 10 * 60 * 1000;
+
+        acc.tempOtp = { code, channel, expiresAt };
+        acc.updatedAt = Date.now();
+        pendingRecoveryUserKey = key;
+        await saveAndSyncBundle();
+
+        const box = document.getElementById('otpDispatchPreview');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+            <div><strong>تم تسجيل طلب الرقم المؤقت للحساب:</strong> ${escapeHtml(acc.username)}</div>
+            <div style="color:var(--muted); font-size:0.82rem; margin-top:4px;">تم إرسال طلب الاستعادة إلى الأدمن؛ تواصل مع الأدمن لاستلام الرقم المؤقت المكوّن من 6 أرقام ثم أدخله بالأسفل.</div>
+        `;
+
+        document.getElementById('otpVerifyBox').classList.remove('hidden');
+        showToast('تم إرسال طلب الرقم المؤقت للأدمن');
+    }
+
+    async function verifyOtpAndResetPassword() {
+        setAuthAlert('');
+        await syncAllFromCloud(true);
+        if (!pendingRecoveryUserKey) {
+            setAuthAlert('اطلب الرقم المؤقت أولاً.', 'error');
+            return;
+        }
+
+        const enteredOtp = document.getElementById('otpInput').value.trim();
+        const newPass = document.getElementById('newPassInput').value;
+
+        if (!enteredOtp || enteredOtp.length !== 6) {
+            setAuthAlert('أدخل الرقم المؤقت المكوّن من 6 أرقام.', 'error');
+            return;
+        }
+        if (!newPass || newPass.length < 3) {
+            setAuthAlert('اكتب كلمة مرور جديدة لا تقل عن 3 أحرف/أرقام.', 'error');
+            return;
+        }
+
+        usersMap = loadUsers();
+        const acc = usersMap[pendingRecoveryUserKey];
+        if (!acc || !acc.tempOtp) {
+            setAuthAlert('لا يوجد رقم مؤقت نشط لهذا الحساب.', 'error');
+            return;
+        }
+        if (Date.now() > acc.tempOtp.expiresAt) {
+            acc.tempOtp = null;
+            acc.updatedAt = Date.now();
+            await saveAndSyncBundle();
+            setAuthAlert('انتهت صلاحية الرقم المؤقت، اطلب رقماً جديداً.', 'error');
+            return;
+        }
+        if (acc.tempOtp.code !== enteredOtp) {
+            setAuthAlert('الرقم المؤقت غير صحيح.', 'error');
+            return;
+        }
+
+        acc.passHash = encodeB64(newPass);
+        acc.tempOtp = null;
+        acc.updatedAt = Date.now();
+        await saveAndSyncBundle();
+
+        showToast('تم تغيير كلمة المرور بنجاح! سجل دخولك الآن');
+        backToLogin();
+        document.getElementById('authUsername').value = acc.username;
+        setAuthAlert('تم تحديث كلمة المرور بنجاح، يمكنك تسجيل الدخول الآن.', 'success');
+    }
+
+    async function submitAuth(e) {
+        e.preventDefault();
+        setAuthAlert('');
+        await syncAllFromCloud(true);
+
+        const uInput = document.getElementById('authUsername').value.trim();
+        const pInput = document.getElementById('authPassword').value;
+
+        if (!uInput) {
+            setAuthAlert('يرجى إدخال اسم المستخدم.', 'error');
+            return;
+        }
+        if (!pInput || pInput.length < 3) {
+            setAuthAlert('يرجى إدخال كلمة مرور لا تقل عن 3 أحرف/أرقام.', 'error');
+            return;
+        }
+
+        usersMap = loadUsers();
+        const foundKey = Object.keys(usersMap).find(k => k.toLowerCase() === uInput.toLowerCase());
+
+        if (authTab === 'login') {
+            if (!foundKey) {
+                setAuthAlert('الحساب غير موجود. يمكنك اختيار "إنشاء حساب جديد".', 'error');
+                return;
+            }
+            const acc = usersMap[foundKey];
+            if (acc.banned) {
+                setAuthAlert('هذا الحساب موقوف بواسطة الأدمن.', 'error');
+                return;
+            }
+            if (acc.passHash !== encodeB64(pInput)) {
+                setAuthAlert('كلمة المرور غير صحيحة.', 'error');
+                return;
+            }
+            activeUser = acc;
+            localStorage.setItem(DB_SESS_KEY, foundKey);
+            launchSession();
+        } else {
+            if (foundKey) {
+                setAuthAlert('اسم المستخدم مسجل مسبقاً، اختر اسماً آخر.', 'error');
+                return;
+            }
+            const emailVal = document.getElementById('regEmail').value.trim();
+            const phoneVal = document.getElementById('regPhone').value.trim();
+
+            const newAcc = {
+                username: uInput,
+                email: emailVal,
+                phone: phoneVal,
+                passHash: encodeB64(pInput),
+                role: 'member',
+                banned: false,
+                tempOtp: null,
+                createdAt: new Date().toISOString().slice(0, 10),
+                updatedAt: Date.now()
+            };
+            usersMap[uInput] = newAcc;
+            await saveAndSyncBundle();
+            activeUser = usersMap[uInput];
+            localStorage.setItem(DB_SESS_KEY, uInput);
+            showToast(`تم إنشاء حسابك بنجاح، أهلاً ${uInput}`);
+            launchSession();
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem(DB_SESS_KEY);
+        activeUser = null;
+        document.getElementById('authUsername').value = '';
+        document.getElementById('authPassword').value = '';
+        document.getElementById('regEmail').value = '';
+        document.getElementById('regPhone').value = '';
+        setAuthAlert('');
+        document.getElementById('topbar').classList.add('hidden');
+        document.getElementById('mainNav').classList.add('hidden');
+        ['secFeed', 'secPublish', 'secProfile', 'secAdmin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById('authSection').classList.remove('hidden');
+        setAuthMode('login');
+    }
+
+    function applyRolePermissions() {
+        const isAdmin = activeUser && activeUser.role === 'admin';
+        document.getElementById('hdrUserChip').textContent = `👤 ${activeUser.username}`;
+        document.getElementById('hdrAdminBadge').classList.toggle('hidden', !isAdmin);
+        document.getElementById('btnOpenAdmin').classList.toggle('hidden', !isAdmin);
+        document.getElementById('navPublish').classList.toggle('hidden', !isAdmin);
+        document.getElementById('btnFeedNewPost').classList.toggle('hidden', !isAdmin);
+    }
+
+    async function launchSession() {
+        applyBranding();
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('topbar').classList.remove('hidden');
+        document.getElementById('mainNav').classList.remove('hidden');
+
+        applyRolePermissions();
+        buildQuickSymbols();
+        switchSection('feed');
+        await syncAllFromCloud(true);
+    }
+
+    async function switchSection(sec) {
+        const isAdmin = activeUser && activeUser.role === 'admin';
+        if (sec === 'admin' && !isAdmin) {
+            showToast('هذه اللوحة متاحة للأدمن فقط');
+            return;
+        }
+        if (sec === 'publish' && !isAdmin) {
+            showToast('النشر متاح للأدمن فقط');
+            sec = 'feed';
+        }
+
+        activeSection = sec;
+        ['feed', 'publish', 'profile', 'admin'].forEach(s => {
+            const el = document.getElementById('sec' + s.charAt(0).toUpperCase() + s.slice(1));
+            el.classList.toggle('hidden', s !== sec);
+            const navBtn = document.getElementById('nav' + s.charAt(0).toUpperCase() + s.slice(1));
+            if (navBtn) navBtn.classList.toggle('active', s === sec);
+        });
+
+        await syncAllFromCloud(true);
+        if (sec === 'feed') renderFeed();
+        if (sec === 'profile') renderProfile();
+        if (sec === 'admin') renderAdminDashboard();
+    }
+
+    function buildQuickSymbols() {
+        const bar = document.getElementById('quickSymbolsBar');
+        bar.innerHTML = '';
+        SYMBOLS_LIST.forEach(sym => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sym-btn';
+            btn.textContent = sym;
+            btn.onclick = () => {
+                const inp = document.getElementById('postSymbols');
+                inp.value = (inp.value + ' ' + sym).trim();
+            };
+            bar.appendChild(btn);
+        });
+    }
+
+    function toggleMediaInputs() {
+        const type = document.getElementById('postMediaType').value;
+        const show = type === 'image' || type === 'video';
+        document.getElementById('mediaUrlGroup').classList.toggle('hidden', !show);
+        document.getElementById('mediaFileGroup').classList.toggle('hidden', !show);
+        if (type === 'image') {
+            document.getElementById('mediaUrlLabel').textContent = 'رابط الصورة المباشر';
+            document.getElementById('postMediaFile').setAttribute('accept', 'image/*');
+        } else if (type === 'video') {
+            document.getElementById('mediaUrlLabel').textContent = 'رابط الفيديو المباشر (MP4 / WebM)';
+            document.getElementById('postMediaFile').setAttribute('accept', 'video/*');
+        }
+    }
+
+    function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function createPost(e) {
+        e.preventDefault();
+        if (!activeUser || activeUser.banned || activeUser.role !== 'admin') {
+            showToast('النشر متاح للأدمن فقط');
+            return;
+        }
+
+        const symbols = document.getElementById('postSymbols').value.trim();
+        const text = document.getElementById('postText').value.trim();
+        const mediaType = document.getElementById('postMediaType').value;
+        const urlVal = document.getElementById('postMediaUrl').value.trim();
+        const fileEl = document.getElementById('postMediaFile');
+
+        let mediaSrc = '';
+        if (mediaType === 'image' || mediaType === 'video') {
+            if (fileEl.files && fileEl.files[0]) {
+                const f = fileEl.files[0];
+                if (f.size > 1.5 * 1024 * 1024) {
+                    showToast('لضمان ظهور الملف عند الجميع، استخدم رابطاً مباشراً أو ملفاً أصغر من 1.5MB');
+                    return;
+                }
+                mediaSrc = await readFileAsDataUrl(f);
+            } else if (urlVal) {
+                mediaSrc = urlVal;
+            } else {
+                showToast('أدخل رابطاً أو اختر ملفاً للوسائط');
+                return;
+            }
+        }
+
+        if (!symbols && !text && !mediaSrc) {
+            showToast('اكتب رموزاً أو نصاً أو أرفق صورة/فيديو قبل النشر');
+            return;
+        }
+
+        postsList = loadPosts();
+        const nowTs = Date.now();
+        postsList.unshift({
+            id: 'p_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+            author: activeUser.username,
+            role: 'admin',
+            symbols,
+            text,
+            mediaType: mediaSrc ? mediaType : 'none',
+            mediaSrc,
+            pinned: false,
+            likes: [],
+            comments: [],
+            createdAt: new Date().toLocaleString('ar-EG'),
+            ts: nowTs
+        });
+
+        await saveAndSyncBundle();
+        document.getElementById('publishForm').reset();
+        toggleMediaInputs();
+        showToast('تم نشر المحتوى للجميع');
+        switchSection('feed');
+    }
+
+    function renderFeed() {
+        postsList = loadPosts();
+        const filter = document.getElementById('filterType').value;
+        const container = document.getElementById('feedList');
+        container.innerHTML = '';
+
+        const isAdmin = activeUser && activeUser.role === 'admin';
+        const filtered = postsList.filter(p => {
+            if (filter === 'symbols') return Boolean(p.symbols) && p.mediaType === 'none';
+            if (filter === 'image') return p.mediaType === 'image';
+            if (filter === 'video') return p.mediaType === 'video';
+            return true;
+        });
+
+        filtered.sort((a, b) => {
+            const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+            if (pinDiff !== 0) return pinDiff;
+            return (b.ts || 0) - (a.ts || 0);
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = '<p style="color:var(--muted); text-align:center; padding:20px;">لا توجد منشورات مطابقة حالياً.</p>';
+            return;
+        }
+
+        filtered.forEach(post => {
+            const liked = post.likes && post.likes.includes(activeUser.username);
+
+            const card = document.createElement('article');
+            card.className = `post-item ${post.pinned ? 'pinned' : ''}`;
+
+            let mediaHtml = '';
+            if (post.mediaType === 'image' && post.mediaSrc) {
+                mediaHtml = `<div class="post-media"><img src="${escapeAttr(post.mediaSrc)}" alt="صورة منشورة"></div>`;
+            } else if (post.mediaType === 'video' && post.mediaSrc) {
+                mediaHtml = `<div class="post-media"><video src="${escapeAttr(post.mediaSrc)}" controls playsinline></video></div>`;
+            }
+
+            const commentsHtml = (post.comments || []).map((c, idx) => `
+                <div class="comment-row">
+                    <div><strong>${escapeHtml(c.user)}:</strong> ${escapeHtml(c.text)}</div>
+                    ${isAdmin ? `<button type="button" class="btn-danger" style="padding:3px 8px; font-size:0.74rem;" onclick="deleteCommentAdmin('${post.id}', ${idx})">حذف</button>` : ''}
+                </div>
+            `).join('');
+
+            card.innerHTML = `
+                <div class="post-meta">
+                    <div class="post-author">
+                        <div class="avatar">${escapeHtml(post.author.charAt(0).toUpperCase())}</div>
+                        <div>
+                            <div>${escapeHtml(post.author)} <span class="chip admin-chip" style="padding:2px 8px; font-size:0.72rem;">🛡️ أدمن</span></div>
+                            <div style="font-size:0.74rem; color:var(--muted); font-weight:600;">${escapeHtml(post.createdAt || '')} ${post.pinned ? '• 📌 مثبت' : ''}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${isAdmin ? `<button type="button" class="btn-warning" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePinPost('${post.id}')">${post.pinned ? 'إلغاء التثبيت' : 'تثبيت 📌'}</button>` : ''}
+                        ${isAdmin ? `<button type="button" class="btn-danger" style="padding:5px 10px; font-size:0.78rem;" onclick="deletePost('${post.id}')">حذف</button>` : ''}
+                    </div>
+                </div>
+
+                ${post.symbols ? `<div class="post-symbols-banner">${escapeHtml(post.symbols)}</div>` : ''}
+                ${post.text ? `<div class="post-text">${escapeHtml(post.text)}</div>` : ''}
+                ${mediaHtml}
+
+                <div class="post-footer">
+                    <button type="button" class="btn-ghost" onclick="toggleLike('${post.id}')">
+                        ${liked ? '❤️ أعجبني' : '🤍 إعجاب'} (${(post.likes || []).length})
+                    </button>
+                    <span style="font-size:0.8rem; color:var(--muted);">💬 ${(post.comments || []).length} تعليق</span>
+                </div>
+
+                <div class="comments-box">
+                    ${commentsHtml}
+                    <div style="display:flex; gap:8px; margin-top:4px;">
+                        <input type="text" id="cmt_${post.id}" placeholder="اكتب تعليقاً أو رمزاً..." style="flex:1; background:#060a13; border:1px solid var(--border); border-radius:10px; padding:7px 10px; color:var(--text); font-size:0.84rem;">
+                        <button type="button" class="btn-primary" style="padding:7px 12px; font-size:0.82rem;" onclick="addComment('${post.id}')">إرسال</button>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+
+    function escapeAttr(str) {
+        return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    async function toggleLike(postId) {
+        await syncAllFromCloud(true);
+        postsList = loadPosts();
+        const p = postsList.find(item => item.id === postId);
+        if (!p) return;
+        p.likes = p.likes || [];
+        const idx = p.likes.indexOf(activeUser.username);
+        if (idx >= 0) p.likes.splice(idx, 1);
+        else p.likes.push(activeUser.username);
+        p.ts = Date.now();
+        await saveAndSyncBundle();
+        renderFeed();
+    }
+
+    async function addComment(postId) {
+        const inp = document.getElementById('cmt_' + postId);
+        if (!inp) return;
+        const txt = inp.value.trim();
+        if (!txt) return;
+
+        await syncAllFromCloud(true);
+        postsList = loadPosts();
+        const p = postsList.find(item => item.id === postId);
+        if (!p) return;
+
+        const nowTs = Date.now();
+        p.comments = p.comments || [];
+        p.comments.push({
+            id: 'c_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+            user: activeUser.username,
+            text: txt,
+            ts: nowTs
+        });
+        p.ts = nowTs;
+        await saveAndSyncBundle();
+        renderFeed();
+        showToast('تم إضافة التعليق');
+    }
+
+    async function deletePost(postId) {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        postsList = loadPosts().filter(item => item.id !== postId);
+        savePostsLocal(postsList);
+        await writeRemoteBundle({ posts: postsList, users: usersMap, config: siteCfg, syncedAt: Date.now() });
+        renderFeed();
+        showToast('تم حذف المنشور');
+    }
+
+    async function togglePinPost(postId) {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        postsList = loadPosts();
+        const p = postsList.find(item => item.id === postId);
+        if (!p) return;
+        p.pinned = !p.pinned;
+        p.ts = Date.now();
+        await saveAndSyncBundle();
+        renderFeed();
+        showToast(p.pinned ? 'تم تثبيت المنشور' : 'تم إلغاء التثبيت');
+    }
+
+    async function deleteCommentAdmin(postId, idx) {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        postsList = loadPosts();
+        const p = postsList.find(item => item.id === postId);
+        if (!p || !p.comments) return;
+        p.comments.splice(idx, 1);
+        p.ts = Date.now();
+        savePostsLocal(postsList);
+        await writeRemoteBundle({ posts: postsList, users: usersMap, config: siteCfg, syncedAt: Date.now() });
+        renderFeed();
+    }
+
+    function renderProfile() {
+        const box = document.getElementById('profileDetails');
+        const myPostsCount = loadPosts().filter(p => p.author === activeUser.username).length;
+        box.innerHTML = `
+            <div><strong>اسم المستخدم:</strong> ${escapeHtml(activeUser.username)}</div>
+            <div><strong>الجيميل:</strong> ${escapeHtml(activeUser.email || 'غير مسجل')}</div>
+            <div><strong>رقم الهاتف:</strong> ${escapeHtml(activeUser.phone || 'غير مسجل')}</div>
+            <div><strong>الصلاحية:</strong> ${activeUser.role === 'admin' ? 'أدمن كامل الصلاحيات (نشر + إدارة) 🛡️' : 'عضو (مشاهدة + إعجاب + تعليق)'}</div>
+            <div><strong>تاريخ إنشاء الحساب:</strong> ${escapeHtml(activeUser.createdAt || '-')}</div>
+            <div><strong>عدد منشوراتك:</strong> ${myPostsCount}</div>
+        `;
+    }
+
+    function renderAdminDashboard() {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        usersMap = loadUsers();
+        postsList = loadPosts();
+        siteCfg = loadConfig();
+
+        document.getElementById('cfgSiteName').value = siteCfg.siteName;
+        document.getElementById('cfgSiteLogo').value = siteCfg.siteLogo;
+
+        const allUsers = Object.values(usersMap);
+        document.getElementById('adminStatsGrid').innerHTML = `
+            <div class="stat-box"><div class="num">${allUsers.length}</div><div class="lbl">إجمالي الحسابات</div></div>
+            <div class="stat-box"><div class="num">${postsList.length}</div><div class="lbl">إجمالي المنشورات</div></div>
+            <div class="stat-box"><div class="num">${allUsers.filter(u => u.banned).length}</div><div class="lbl">الحسابات الموقوفة</div></div>
+        `;
+
+        const tbody = document.getElementById('adminUsersTable');
+        tbody.innerHTML = '';
+        allUsers.forEach(u => {
+            const isMainAdmin = u.username === DEFAULT_ADMIN_USER;
+            const activeOtp = u.tempOtp && Date.now() < u.tempOtp.expiresAt ? u.tempOtp.code : '-';
+            const contactInfo = [u.email, u.phone].filter(Boolean).join(' • ') || '-';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${escapeHtml(u.username)}</strong></td>
+                <td>${escapeHtml(contactInfo)}</td>
+                <td>${u.role === 'admin' ? '🛡️ أدمن' : 'عضو'}</td>
+                <td>${u.banned ? '⛔ موقوف' : '✅ نشط'}</td>
+                <td><span style="color:var(--primary); font-weight:800;">${escapeHtml(activeOtp)}</span></td>
+                <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn-warning" style="padding:5px 9px; font-size:0.76rem;" onclick="adminGenerateOtpForUser('${escapeAttr(u.username)}')">توليد OTP</button>
+                    ${activeOtp !== '-' ? `<button type="button" class="btn-primary" style="padding:5px 9px; font-size:0.76rem;" onclick="copyOtpCode('${escapeAttr(activeOtp)}')">نسخ</button>` : ''}
+                    ${!isMainAdmin ? `
+                        <button type="button" class="btn-accent" style="padding:5px 9px; font-size:0.76rem;" onclick="toggleRoleAdmin('${escapeAttr(u.username)}')">${u.role === 'admin' ? 'جعله عضو' : 'ترقية لأدمن'}</button>
+                        <button type="button" class="btn-ghost" style="padding:5px 9px; font-size:0.76rem;" onclick="toggleBanAdmin('${escapeAttr(u.username)}')">${u.banned ? 'فك الحظر' : 'حظر'}</button>
+                        <button type="button" class="btn-danger" style="padding:5px 9px; font-size:0.76rem;" onclick="deleteUserAdmin('${escapeAttr(u.username)}')">حذف</button>
+                    ` : ''}
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function copyOtpCode(code) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(() => {});
+        }
+        showToast(`تم نسخ الرمز المؤقت: ${code}`);
+    }
+
+    async function adminGenerateOtpForUser(username) {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        usersMap = loadUsers();
+        const u = usersMap[username];
+        if (!u) return;
+        const code = generateSixDigitOtp();
+        u.tempOtp = {
+            code,
+            channel: 'admin',
+            expiresAt: Date.now() + 10 * 60 * 1000
+        };
+        u.updatedAt = Date.now();
+        await saveAndSyncBundle();
+        renderAdminDashboard();
+        showToast(`الرقم المؤقت لحساب ${username}: ${code}`);
+    }
+
+    async function savePlatformSettings() {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        const name = document.getElementById('cfgSiteName').value.trim();
+        const logo = document.getElementById('cfgSiteLogo').value.trim();
+        siteCfg = {
+            siteName: name || 'منصتي الخاصة',
+            siteLogo: logo || '✦',
+            updatedAt: Date.now()
+        };
+        await saveAndSyncBundle();
+        applyBranding();
+        showToast('تم حفظ إعدادات المنصة للجميع');
+    }
+
+    async function toggleRoleAdmin(username) {
+        if (!activeUser || activeUser.role !== 'admin' || username === DEFAULT_ADMIN_USER) return;
+        usersMap = loadUsers();
+        usersMap[username].role = usersMap[username].role === 'admin' ? 'member' : 'admin';
+        usersMap[username].updatedAt = Date.now();
+        await saveAndSyncBundle();
+        renderAdminDashboard();
+        showToast('تم تحديث رتبة المستخدم');
+    }
+
+    async function toggleBanAdmin(username) {
+        if (!activeUser || activeUser.role !== 'admin' || username === DEFAULT_ADMIN_USER) return;
+        usersMap = loadUsers();
+        usersMap[username].banned = !usersMap[username].banned;
+        usersMap[username].updatedAt = Date.now();
+        await saveAndSyncBundle();
+        renderAdminDashboard();
+        showToast('تم تحديث حالة الحساب');
+    }
+
+    async function deleteUserAdmin(username) {
+        if (!activeUser || activeUser.role !== 'admin' || username === DEFAULT_ADMIN_USER) return;
+        usersMap = loadUsers();
+        delete usersMap[username];
+        saveUsersLocal(usersMap);
+        await writeRemoteBundle({ posts: postsList, users: usersMap, config: siteCfg, syncedAt: Date.now() });
+        renderAdminDashboard();
+        showToast('تم حذف الحساب');
+    }
+
+    async function clearAllPostsAdmin() {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        postsList = [];
+        savePostsLocal(postsList);
+        await writeRemoteBundle({ posts: postsList, users: usersMap, config: siteCfg, syncedAt: Date.now() });
+        renderAdminDashboard();
+        showToast('تم حذف جميع المنشورات');
+    }
+
+    function exportBackupJson() {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        const payload = {
+            config: loadConfig(),
+            users: loadUsers(),
+            posts: loadPosts(),
+            exportedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'platform_backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل النسخة الاحتياطية JSON');
+    }
+
+    (async function boot() {
+        applyBranding();
+        await syncAllFromCloud(true);
+
+        const savedSess = localStorage.getItem(DB_SESS_KEY);
+        if (savedSess) {
+            usersMap = loadUsers();
+            const key = Object.keys(usersMap).find(k => k.toLowerCase() === savedSess.toLowerCase());
+            if (key && usersMap[key] && !usersMap[key].banned) {
+                activeUser = usersMap[key];
+                await launchSession();
+            }
+        }
+
+        setInterval(() => {
+            if (activeUser) syncAllFromCloud(true);
+        }, 4000);
+    })();
+</script>
+
+</body>
+</html>
